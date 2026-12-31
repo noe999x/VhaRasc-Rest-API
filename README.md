@@ -32,22 +32,23 @@ Project ini adalah **Rest-like API / Wrapper API** yang melakukan scraping data 
 | Nekopoi | 🔴 | - | - | - |
 | Komiku | 🔴 | /komiku | 11 | Manga, Manhua, Manhwa |
 | Doujindesu | 🔴 | /doujindesu | 11 | Manga, Manhwa, Manhua, Eroge |
-| Dojing | 🔴 | /adultcomic_v1 | 8 | Comic, Eroge, Manga |
-| KomikDewasa | 🔴 | /adultcomic_v2 | 9 | Baca Kitab Suci |
-| PixHentai | 🔴 | /adultcomic_v3 | 7 | Baca Kitab Suci |
+| Dojing | 🟢 | /adultcomic_v1 | 8 | Comic, Eroge, Manga |
+| KomikDewasa | 🟢 | /adultcomic_v2 | 9 | Baca Kitab Suci |
+| PixHentai | 🟢 | /adultcomic_v3 | 7 | Baca Kitab Suci |
 | AnimeKompi | 🟢 | /animekompi | 28 | Anime |
 | AniChin | 🔴 | /anichin | 26 | Donghua |
 | MangaKita | 🔴 | /mangakita | 12 | Comic |
 | CrotPedia | 🔴 | - | - | - |
 | KomikIndo | 🟢 | /komikindo | 20 | Comic |
-| ShiroDoujin | 🔴 | /shirodoujin | 18 | Manhwa, Manga, Doujinshi |
+| ShiroDoujin | 🟢 | /shirodoujin | 18 | Manhwa, Manga, Doujinshi |
 | KomikKita | 🟢 | /komikkita | 18 | Manhwa, Manga, Manhua |
 | AnimeBagus | 🔴 | - | - | - |
 | DonghuaFilm | 🔴 | /donghuafilm | 25 | Donghua |
-| MiHentai | 🔴 | /mihentai | 13 | Baca Kitab Suci |
+| MiHentai | 🟢 | /mihentai | 13 | Baca Kitab Suci |
 | Natsu | 🔴 | /natsu | 28 | Comic |
-| Sasangeyou | 🔴 | /sasangeyou | 29 | Baca Kitab Suci |
+| Sasangeyou | 🟢 | /sasangeyou | 29 | Baca Kitab Suci |
 | Mangaball | 🔴 | /mangaball | 28 | Comic |
+| Donghive | 🟢 | /donghive | 12 | Donghua |
 
 ---
 
@@ -74,7 +75,7 @@ Opsional...
 
 ## 🤖 Usage
 
-baseurl = `https://www.vharasc.my.id`
+baseurl = `https://api.vharasc.dev`
 ```
 curl {baseurl}/api/v1/{platform}/{endpoint}/{slug}
 ```
@@ -94,6 +95,15 @@ Project ini dibuat untuk **tujuan edukasi** dan pembelajaran tentang web scrapin
 
 ```json
 changelogs = [
+    {
+        "date": "2026-12-31",
+        "changes": [
+            "Fix: gambar chapter KomikIndo (/read) kembali tampil — host CDN bergilir (kode /cdn/v5-v9) membalas 403 untuk header Origin komikindo.to yang terbawa dari sesi parser, sehingga proxy melaporkan 404 untuk semua halaman chapter; proxy gambar kini mengirim Referer + Origin domain pembaca s1.komikindo.ceo secara eksplisit",
+            "Fix: detail ShiroDoujin tidak lagi kosong — tema halaman detail situsnya didesain ulang (markup .series-titlex/.series-flexright hilang), selector parse_detail ditulis ulang ke struktur baru (hero .series-title/.series-subline, cover .series-cover-card, genre .series-tags, info dt/dd, daftar chapter #series-chapter-list); bentuk respons tidak berubah",
+            "Update: enam platform 18+ dihidupkan kembali setelah audit sumber — Mihentai, Sasangeyou, ShiroDoujin, dan AdultComic V1/V2/V3 terbukti masih aktif (list/detail/read jalan dan terjangkau dari server ini), jadi handler 410-nya dibalik ke parser call asli dari sebelum deprecasi 1 Desember, proxy gambarnya sekalian diberi Cache-Control 7 hari seperti platform komik lain, dan explorer adult tidak lagi menandai keenamnya deprecated; Doujindesu tetap 410 karena domainnya sudah parked/dijual dan penerusnya belum terverifikasi",
+            "Fix: Sasangeyou /list-genre, /list-anime, dan /list-character tidak lagi kosong — halaman indeks genre pindah dari /genres/ ke /genre/, sedangkan indeks anime/character dihapus di situsnya sehingga daftarnya kini dibaca dari WP REST (taksonomi manga_parody 169 judul dan manga_character 746 nama, lengkap dengan count); arsip /anime/{slug} sekalian diarahkan ke /manga_parody/{slug}/ karena template arsip /tag/ lama kini tampil kosong"
+        ]
+    },
     {
         "date": "2026-11-28",
         "changes": [
